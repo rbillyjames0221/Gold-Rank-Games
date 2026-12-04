@@ -3,17 +3,17 @@ import Image from 'next/image'
 import { ArrowUpRight, ArrowRight, MoveUpRight, Sparkles } from 'lucide-react'
 import { Reveal } from '@/components/Reveal'
 import { GameCard } from '@/components/GameCard'
-import { listGames, listNews } from '@/lib/content'
+import { listGames, listNews, getSiteSettings } from '@/lib/content'
 export const dynamic = 'force-dynamic'
 export default async function HomePage() {
-  const [games, posts] = await Promise.all([listGames(3), listNews(3)])
+  const [games, posts, settings] = await Promise.all([listGames(3), listNews(3), getSiteSettings()])
   return <main>
     <section className="hero">
       <div className="container hero-grid">
         <div className="hero-copy">
-          <Reveal><p className="brand-label"><span className="brand-label-dash"/> Gold Rank Games · Independent Studio</p></Reveal>
-          <Reveal delay={0.07}><h1>WORLD<span className="hero-outline">S</span><br/>WORTH<br/><span className="hero-gold">PLAYING.</span></h1></Reveal>
-          <Reveal delay={0.15}><p className="hero-description">Big ideas. Memorable worlds. Experiences that stay with you long after the screen goes dark.</p>
+          <Reveal><p className="brand-label"><span className="brand-label-dash"/> {settings?.homepage?.intro || 'Gold Rank Games · Independent Studio'}</p></Reveal>
+          <Reveal delay={0.07}><h1>{settings?.homepage?.line1 || 'WORLDS'}<br/>{settings?.homepage?.line2 || 'WORTH'}<br/><span className="hero-gold">{settings?.homepage?.line3 || 'PLAYING.'}</span></h1></Reveal>
+          <Reveal delay={0.15}><p className="hero-description">{settings?.homepage?.description || 'Big ideas. Memorable worlds. Experiences that stay with you long after the screen goes dark.'}</p>
             <div className="hero-buttons"><Link className="button button-dark" href="/games">Explore our games <ArrowUpRight size={18}/></Link><Link className="text-link" href="/about">Meet the studio <ArrowRight size={18}/></Link></div></Reveal>
         </div>
         <Reveal className="hero-visual" delay={0.16}>

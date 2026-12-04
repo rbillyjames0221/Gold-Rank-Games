@@ -8,7 +8,7 @@ export const Admins: CollectionConfig = {
   access: {
     admin: ({ req }) => isStaff(req.user),
     create: adminOnly,
-    read: adminOnly,
+    read: ({ req }) => isStaff(req.user) ? (req.user?.role === 'admin' ? true : { id: { equals: req.user?.id } }) : false,
     update: adminOnly,
     delete: adminOnly,
   },

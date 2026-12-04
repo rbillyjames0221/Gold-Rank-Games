@@ -1,0 +1,1 @@
+export default function StudioIcon(){return <div style={{background:'#0b0b0b',borderRadius:8,padding:7,display:'inline-flex',alignItems:'center',justifyContent:'center'}}><img src="/branding/grg-mark.webp" alt="Gold Rank Games" width="34" height="34"/></div>}

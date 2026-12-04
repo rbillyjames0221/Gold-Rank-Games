@@ -12,7 +12,7 @@ export default function AccountPage(){
  const [error,setError]=useState('')
  useEffect(()=>{
   let live=true
-  fetch('/api/members/me',{credentials:'same-origin',cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{if(live)setMember(data?.user?.collection==='members'?data.user:null)}).catch(()=>{if(live)setError('Unable to load account details.')}).finally(()=>{if(live)setLoading(false)})
+  fetch('/api/members/me',{credentials:'same-origin',cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{if(live)setMember(data?.user?.id && data?.user?.email ? data.user : null)}).catch(()=>{if(live)setError('Unable to load account details.')}).finally(()=>{if(live)setLoading(false)})
   return ()=>{live=false}
  },[])
  async function logout(){

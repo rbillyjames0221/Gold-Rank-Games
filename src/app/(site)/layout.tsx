@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
 import './globals.css'
-const origin = process.env.NEXT_PUBLIC_SITE_URL || 'https://goldrankgames.com'
+const origin = process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_URL ? 'https://' + process.env.VERCEL_URL : 'http://localhost:3000')
 export const metadata: Metadata = {
   metadataBase: new URL(origin),
   title: { default: 'Gold Rank Games | Worlds Worth Playing', template: '%s | Gold Rank Games' },

@@ -13,11 +13,16 @@ import { Jobs } from './cms/collections/Jobs'
 import { ContactMessages } from './cms/collections/ContactMessages'
 import { SiteSettings } from './cms/globals/SiteSettings'
 
+const siteOrigin = process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_URL ? 'https://' + process.env.VERCEL_URL : 'http://localhost:3000')
 const emailReady = Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM)
 
 export default buildConfig({
-  serverURL: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
-  admin: { user: 'admins', meta: { titleSuffix: ' · Gold Rank Games' } },
+  serverURL: siteOrigin,
+  admin: {
+    user: 'admins',
+    meta: { titleSuffix: ' · Gold Rank Games' },
+    components: { graphics: { Icon: '/cms/components/Icon', Logo: '/cms/components/Logo' } },
+  },
   secret: process.env.PAYLOAD_SECRET || '',
   db: postgresAdapter({
     pool: { connectionString: process.env.DATABASE_URL || 'postgres://localhost:5432/goldrankgames' },
