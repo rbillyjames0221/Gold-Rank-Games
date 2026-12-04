@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+.env
+.env.*
+!.env.example
+*.log
+*.tsbuildinfo
+coverage
+test-results
+playwright-report
+.DS_Store
+.vercel
+media
+src/payload-types.ts

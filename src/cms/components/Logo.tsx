@@ -1,0 +1,1 @@
+export default function StudioLogo(){return <div style={{background:'#0b0b0b',borderRadius:8,padding:15,display:'inline-flex',alignItems:'center',justifyContent:'center',maxWidth:'100%'}}><img src="/branding/grg-wordmark.webp" alt="Gold Rank Games" width="270" height="90" style={{maxWidth:'100%',height:'auto'}}/></div>}

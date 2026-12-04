@@ -1,0 +1,71 @@
+name: CI
+on:
+  push:
+    branches: [main, feature/studio-site-cms-accounts]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: npm install --no-audit --no-fund
+      - run: npm run check
+      - run: npm run lint
+      - run: npm run test
+      - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+      - name: Unslop Anything web UI detector
+        run: |
+          git clone --no-checkout https://github.com/erkamyaman/unslop-anything.git /tmp/unslop-anything
+          git -C /tmp/unslop-anything fetch --depth 1 origin 8d86d9b669606b08124a71f55c3070ba74530696
+          git -C /tmp/unslop-anything checkout --detach 8d86d9b669606b08124a71f55c3070ba74530696
+          mkdir -p test-results
+          set +e
+          node /tmp/unslop-anything/skills/unslop-anything/scripts/detect.js src --platform web --json > test-results/unslop-report.json
+          detector_exit=$?
+          set -e
+          if [ "$detector_exit" -eq 1 ]; then
+            echo "Unslop detector could not inspect the code."
+            cat test-results/unslop-report.json
+            exit 1
+          fi
+          echo "Unslop detector completed; findings require contextual review."
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: static-audit
+          path: test-results/unslop-report.json
+          if-no-files-found: ignore
+  browser:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: browser-screenshots-and-traces
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore

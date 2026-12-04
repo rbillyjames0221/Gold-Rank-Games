@@ -1,0 +1,3 @@
+/* Respect Payload's native admin accessibility and editor behavior. */
+:root { --grg-gold: #D7A227; }
+body { accent-color: var(--grg-gold); }
