@@ -13,7 +13,7 @@ export function SiteFooter() {
        </div>
      </div>
      <div className="grg-footer-wordmark" aria-hidden="true">GOLD RANK GAMES<span>®</span></div>
-     <div className="grg-footer-base"><span>© {new Date().getFullYear()} GOLD RANK GAMES. ALL RIGHTS RESERVED.</span><Link href="/contact">LET'S TALK <ArrowUpRight size={15}/></Link></div>
+     <div className="grg-footer-base"><span>© {new Date().getFullYear()} GOLD RANK GAMES. ALL RIGHTS RESERVED.</span><Link href="/contact">LET&apos;S TALK <ArrowUpRight size={15}/></Link></div>
    </div>
  </footer>
 }
