@@ -22,7 +22,7 @@ export default async function GameDetail({params}:Args) {
       {game.platforms && game.platforms.length>0&&<p className="platforms"><MonitorPlay size={17}/> {game.platforms.join(' · ')}</p>}
     </div><div className="detail-art">{cover?<img src={cover} alt={game.title+' artwork'}/>:<span className="detail-graphic-title">{game.title}</span>}</div></div>
     <section className="detail-content"><div><p className="section-index">INSIDE THE WORLD</p><h2>Discover the story.</h2></div><ManagedBody data={game.body as SerializedEditorState}/></section>
-    {game.gallery && game.gallery.length>0&&<section className="gallery"><h2>Gallery</h2><div className="gallery-grid">{game.gallery.map((item,i)=>{const src=url(item.image);return src?<figure key={i}><img src={src} alt={item.caption||game.title+' screenshot '+(i+1)} loading="lazy"/>{item.caption&&<figcaption>{item.caption}</figcaption>}</figure>:null})}</div></section>}
+    {game.gallery && game.gallery.length>0&&<section className="gallery"><h2>Gallery</h2><div className="gallery-grid">{(game.gallery as {image: unknown; caption?: string | null}[]).map((item,i)=>{const src=url(item.image);return src?<figure key={i}><img src={src} alt={item.caption||game.title+' screenshot '+(i+1)} loading="lazy"/>{item.caption&&<figcaption>{item.caption}</figcaption>}</figure>:null})}</div></section>}
     {game.communityURL&&<a href={game.communityURL} className="text-link" target="_blank" rel="noopener noreferrer"><Globe2 size={20}/> Join the community <ArrowUpRight size={17}/></a>}
   </main>
 }

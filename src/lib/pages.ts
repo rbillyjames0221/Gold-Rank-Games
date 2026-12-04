@@ -15,6 +15,6 @@ export async function listJobs(): Promise<JobPreview[]> {
   if (!process.env.DATABASE_URL || !process.env.PAYLOAD_SECRET) return []
   try {
     const data = await (await getPayload({config})).find({collection:'jobs',overrideAccess:false,where:{_status:{equals:'published'}},limit:100,sort:'-updatedAt'})
-    return data.docs as JobPreview[]
+    return data.docs as unknown as JobPreview[]
   } catch(error) { console.error('Careers fetch error:',error); return [] }
 }
