@@ -130,7 +130,7 @@ h1,h2,h3,p,figure{margin-top:0}
 .cta-inner h2 i{font-family:Georgia,serif;font-weight:400;color:#e0b352}
 .cta-inner p{color:#a4a4a4;max-width:405px;font-size:15px;line-height:1.7;margin:0}
 .cta-actions{display:flex;flex-direction:column;gap:12px;min-width:260px}
-.cta-watermark{font-weight:900;letter-spacing:-.065em;font-size:clamp(85px,12vw,192px);white-space:nowrap;color:#fff08;position:absolute;bottom:-64px;left:20%;z-index:-1;pointer-events:none}
+.cta-watermark{font-weight:900;letter-spacing:-.065em;font-size:clamp(85px,12vw,192px);white-space:nowrap;color:rgba(255,255,255,.065);position:absolute;bottom:-38px;left:20%;z-index:-1;pointer-events:none}
 .footer{background:#fdfdfc;border-top:1px solid var(--line)}
 .footer-top{padding:70px 0 75px;display:flex;justify-content:space-between;gap:50px}
 .brand-footer .brand-image-wrap,.brand-footer .brand-wordmark-wrap{background:#101010}
