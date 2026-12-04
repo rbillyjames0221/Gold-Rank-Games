@@ -4,6 +4,7 @@ test('homepage shows brand and game exploration',async({page})=>{
  await expect(page.getByRole('heading',{name:/worlds.*worth.*playing/i})).toBeVisible()
  await expect(page.getByRole('link',{name:/explore our games/i})).toBeVisible()
  await expect(page).toHaveTitle(/Gold Rank Games/)
+ await page.screenshot({path: 'test-results/home-'+ (test.info().project.name.includes('mobile')?'mobile':'desktop') + '.png',fullPage:true})
 })
 test('game portfolio, contact and account routes render',async({page})=>{
  for(const [path,title] of [['/games','Games worth discovering.'],['/contact',"Let's start a conversation."],['/account/register','Join Gold Rank.']] as const){
