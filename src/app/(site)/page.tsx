@@ -40,7 +40,7 @@ export default async function HomePage() {
     </section>
     <section className="statement-section section-pad">
       <div className="container statement-grid"><Reveal><p className="section-index">02 / OUR APPROACH</p><h2>Not just games.<br/><span>Worlds to get lost in.</span></h2></Reveal>
-        <Reveal delay={0.09}><div className="statement-copy"><Sparkles size={30} strokeWidth={1.1}/><p>We believe the best games do more than entertain. They spark curiosity, inspire connection, and create stories worth sharing.</p><Link href="/about" className="text-link">Our story <ArrowUpRight size={18}/></Link></div></Reveal>
+        <Reveal delay={0.09}><div className="statement-copy"><Orbit size={30} strokeWidth={1.1}/><p>We believe the best games do more than entertain. They spark curiosity, inspire connection, and create stories worth sharing.</p><Link href="/about" className="text-link">Our story <ArrowUpRight size={18}/></Link></div></Reveal>
       </div>
     </section>
     <section className="updates-section section-pad">
