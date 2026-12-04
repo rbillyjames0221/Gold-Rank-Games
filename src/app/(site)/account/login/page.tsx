@@ -17,7 +17,7 @@ export default function LoginPage(){
    router.push('/account');router.refresh()
   }catch(err){setError(err instanceof Error?err.message:'Unable to sign in.');setBusy(false)}
  }
- return <AccountShell><h1>Welcome back.</h1><p className="auth-intro">Sign in to your Gold Rank Games account.</p>
+ return <AccountShell><h1>Sign in to Gold Rank.</h1><p className="auth-intro">Sign in to your Gold Rank Games account.</p>
   <form className="styled-form" onSubmit={submit}>
    <label>Email address<input required type="email" name="email" autoComplete="email" placeholder="you@example.com"/></label>
    <label>Password<input required type="password" name="password" autoComplete="current-password" placeholder="Enter your password"/></label>

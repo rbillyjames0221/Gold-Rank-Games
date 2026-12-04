@@ -12,7 +12,7 @@ export default function ForgotPasswordPage(){
    const r=await fetch('/api/members/forgot-password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})})
    if(!r.ok)throw new Error('Password recovery is temporarily unavailable. Please try again later.')
    setSent(true)
-  }catch(err){setError(err instanceof Error?err.message:'Something went wrong.')}
+  }catch(err){setError(err instanceof Error?err.message : 'Unable to request a password reset. Check your connection and try again.')}
   finally{setBusy(false)}
  }
  return <AccountShell><h1>Reset password.</h1><p className="auth-intro">Enter the email address associated with your Gold Rank Games account.</p>

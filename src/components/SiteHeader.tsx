@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Menu, X, ArrowUpRight } from 'lucide-react'
 import { Brand } from './Brand'
 
@@ -15,6 +15,8 @@ const links = [
 export function SiteHeader() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
+  // React attaches this ref during hydration. Keep the menu testable before firing events.
+  const setMenuReady = useCallback((node: HTMLButtonElement | null) => { if (node) node.dataset.hydrated = 'true' }, [])
   useEffect(() => {
     const original = document.body.style.overflow
     if (open) document.body.style.overflow = 'hidden'
@@ -29,7 +31,7 @@ export function SiteHeader() {
       </nav>
       <div className="header-actions">
         <Link href="/account" className="header-account">My account <ArrowUpRight size={15} aria-hidden="true" /></Link>
-        <button className="menu-toggle" type="button" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>{open ? <X size={24} /> : <Menu size={24} />}</button>
+        <button ref={setMenuReady} className="menu-toggle" type="button" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>{open ? <X size={24} /> : <Menu size={24} />}</button>
       </div>
     </div>
     <nav className={'mobile-nav ' + (open ? 'mobile-nav-open' : '')} id="mobile-nav" aria-label="Mobile navigation" aria-hidden={!open}>

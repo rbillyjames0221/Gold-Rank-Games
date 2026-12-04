@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowUpRight, ArrowRight, MoveUpRight, Sparkles } from 'lucide-react'
+import { ArrowUpRight, ArrowRight, MoveUpRight, Orbit } from 'lucide-react'
 import { Reveal } from '@/components/Reveal'
 import { GameCard } from '@/components/GameCard'
 import { listGames, listNews, getSiteSettings } from '@/lib/content'
