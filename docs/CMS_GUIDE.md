@@ -40,3 +40,20 @@ Review preview, mobile layout, accessibility, alt text, correctness, spelling, l
 ## Gold Rank IDs
 
 Visitors can request accounts under `/account/register`, once the environment has been configured and registration is approved. Verified emails are required. Members are separate from staff accounts.
+
+
+## 2026 game-publisher redesign: publishing workflow
+
+The public site now puts the **game collection first**. As soon as approved games are published with artwork, the full-width showcase and /games library populate automatically.
+
+1. Open **Games** in the Payload admin.
+2. Add the approved title, truthful development status, genre, summary, platform list and official game artwork.
+3. Mark `featured` for titles to lead the homepage carousel.
+4. Publish only after the studio approves names, artwork and release claims.
+5. Repeat for other games. Posters display as real game artwork; the site never pulls private repository assets automatically.
+
+To update **mission and vision**, open **Site settings → Studio mission & vision**. Both sections appear prominently on the homepage and the Studio page. Starting wording is proposed editorial copy and should be approved or replaced by the company.
+
+To update the **newsroom**, publish real News & updates records with a suitable official image. The newest story leads the homepage and the /news listing. Do not create imaginary launch announcements.
+
+**Publishing boundary:** some owner-authored game repositories are private. The studio's public website will not expose their source assets, artwork, or game announcements until content is deliberately approved for publication.

@@ -827,3 +827,16 @@ h1,h2,h3,p,figure{margin-top:0}
  .grg-article-content aside{gap:15px}
  .grg-article-content .rich-body{font-size:16px}
 }
+
+/* Small-label color audit: body-size text remains WCAG AA on warm paper. */
+.grg-site .grg-caption{color:#80612c}
+.grg-site .grg-opening .grg-caption,
+.grg-site .grg-portfolio .grg-caption,
+.grg-site .grg-studio-story .grg-caption,
+.grg-site .grg-interior-hero .grg-caption,
+.grg-site .grg-game-detail-hero .grg-caption,
+.grg-site .grg-about-outro .grg-caption,
+.grg-site .grg-article-hero .grg-caption{color:#e0bb70}
+.grg-site .grg-news-item-n,.grg-site .grg-news-index{color:#795721}
+.grg-site .grg-news-holding .grg-micro{color:#795721}
+.grg-site .grg-manifesto .grg-principle-num{color:#795721}
