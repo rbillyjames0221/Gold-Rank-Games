@@ -10,7 +10,7 @@ export default function VerifyPage(){
   if(didStart.current)return
   didStart.current=true
   const token=new URLSearchParams(window.location.search).get('token')
-  if(!token||token.length>1024){setState('failed');return}
+  if(!token||token.length>1024){queueMicrotask(()=>setState('failed'));return}
   fetch('/api/members/verify/'+encodeURIComponent(token),{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})
     .then(r=>setState(r.ok?'verified':'failed'))
     .catch(()=>setState('failed'))
