@@ -1,55 +1,97 @@
-import Link from 'next/link'
+import type { Metadata } from 'next'
 import Image from 'next/image'
-import { ArrowUpRight, ArrowRight, MoveUpRight, Orbit } from 'lucide-react'
-import { Reveal } from '@/components/Reveal'
-import { GameCard } from '@/components/GameCard'
+import Link from 'next/link'
+import { ArrowDown, ArrowRight, ArrowUpRight, ExternalLink } from 'lucide-react'
+import { GameShowcase } from '@/components/GameShowcase'
+import { StudioManifesto, DEFAULT_MISSION, DEFAULT_VISION } from '@/components/StudioManifesto'
 import { listGames, listNews, getSiteSettings } from '@/lib/content'
+
 export const dynamic = 'force-dynamic'
+export const metadata: Metadata = { title: 'Gold Rank Games — Independent Game Studio', description: 'Explore the games, studio mission, latest updates and creative worlds of Gold Rank Games.' }
+
+function NewsDate({ date }: { date?: string }) {
+  if (!date) return <span>Studio news</span>
+  const parsed = new Date(date)
+  return <time dateTime={date}>{Number.isNaN(parsed.valueOf()) ? 'News update' : parsed.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</time>
+}
 export default async function HomePage() {
-  const [games, posts, settings] = await Promise.all([listGames(3), listNews(3), getSiteSettings()])
-  return <main>
-    <section className="hero">
-      <div className="container hero-grid">
-        <div className="hero-copy">
-          <Reveal><p className="brand-label"><span className="brand-label-dash"/> {settings?.homepage?.intro || 'Gold Rank Games · Independent Studio'}</p></Reveal>
-          <Reveal delay={0.07}><h1>{settings?.homepage?.line1 || 'WORLDS'}<br/>{settings?.homepage?.line2 || 'WORTH'}<br/><span className="hero-gold">{settings?.homepage?.line3 || 'PLAYING.'}</span></h1></Reveal>
-          <Reveal delay={0.15}><p className="hero-description">{settings?.homepage?.description || 'Big ideas. Memorable worlds. Experiences that stay with you long after the screen goes dark.'}</p>
-            <div className="hero-buttons"><Link className="button button-dark" href="/games">Explore our games <ArrowUpRight size={18}/></Link><Link className="text-link" href="/about">Meet the studio <ArrowRight size={18}/></Link></div></Reveal>
-        </div>
-        <Reveal className="hero-visual" delay={0.16}>
-          <div className="hero-art">
-            <div className="hero-art-grid" aria-hidden="true"></div>
-            <div className="hero-ring hero-ring-one" aria-hidden="true"></div>
-            <div className="hero-ring hero-ring-two" aria-hidden="true"></div>
-            <div className="hero-central-mark"><Image src="/branding/grg-mark.webp" alt="Gold Rank Games emblem" width={350} height={350} priority /></div>
-            <div className="hero-art-caption"><span>GRG / 001</span><span>IMAGINATION UNLOCKED <MoveUpRight size={14}/></span></div>
+  const [games, news, settings] = await Promise.all([listGames(30), listNews(5), getSiteSettings()])
+  const featured = [...games].sort((a,b)=>Number(Boolean(b.featured))-Number(Boolean(a.featured)))
+  const heroGame = featured.find(game=>Boolean(game.cover))
+  const mission = settings?.missionVision?.mission || DEFAULT_MISSION
+  const vision = settings?.missionVision?.vision || DEFAULT_VISION
+  return <main className="grg-site">
+    <section className="grg-opening" aria-labelledby="grg-home-title">
+      <div className="grg-opening-art" aria-hidden="true">
+        {heroGame?.cover ? <img className="grg-opening-gameart" src={heroGame.cover} alt=""/> : <>
+          <div className="grg-aura"/>
+          <div className="grg-orbit-1"/>
+          <div className="grg-orbit-2"/>
+          <div className="grg-orbit-3"/>
+          <Image className="grg-opening-emblem" src="/branding/grg-mark.webp" width={850} height={850} priority alt=""/>
+        </>}
+      </div>
+      <div className="grg-wrap grg-opening-inner">
+        <div className="grg-vertical-legend" aria-hidden="true"><span>GRG—26</span><span>INDEPENDENT GAME STUDIO</span></div>
+        <div className="grg-opening-copy">
+          <p className="grg-opening-kicker">THE STUDIO BEHIND THE NEXT ADVENTURE</p>
+          <h1 id="grg-home-title">We build<br/>worlds worth<br/><span>remembering.</span></h1>
+          <p className="grg-opening-subtitle">Original games, lasting stories and moments built to stay with you.</p>
+          <div className="grg-opening-actions">
+            <Link href="#our-games" className="grg-action-light">Explore our games <ArrowUpRight size={18}/></Link>
+            <Link href="/about" className="grg-underlined-action">Our story <ArrowRight size={18}/></Link>
           </div>
-          <div className="hero-art-after"><span>01 / A NEW STANDARD OF PLAY</span><span>SCROLL TO EXPLORE ↓</span></div>
-        </Reveal>
-      </div>
-      <div className="container hero-divider"><div/><span>BUILT WITH PURPOSE. PLAYED WITH PASSION.</span></div>
-    </section>
-    <section className="feature-section section-pad">
-      <div className="container">
-        <Reveal className="section-head"><div><p className="section-index">01 / OUR WORK</p><h2>Made to make<br/><em>an impression.</em></h2></div><Link href="/games" className="text-link">View all games <ArrowUpRight size={18}/></Link></Reveal>
-        {games.length ? <div className="games-grid">{games.map((game,i)=><Reveal delay={i*0.08} key={game.id}><GameCard game={game} index={i}/></Reveal>)}</div> :
-          <Reveal className="launch-panel"><div className="launch-graphic" aria-hidden="true"><div className="gold-orbit"/><span className="launch-glyph">G<span>R</span>G</span></div>
-            <div className="launch-copy"><span className="eyebrow">THE NEXT CHAPTER</span><h3>Great things are<br/>taking shape.</h3><p>We&apos;re building the Gold Rank Games portfolio. Explore our studio and check back for announcements as our projects take form.</p><Link href="/news" className="button button-light">See studio updates <ArrowUpRight size={18}/></Link></div>
-          </Reveal>}
+        </div>
+        <div className="grg-opening-bottom"><span>CREATED WITH INTENTION. PLAYED WITH FEELING.</span><a href="#our-games">SCROLL TO EXPLORE <ArrowDown size={16}/></a></div>
       </div>
     </section>
-    <section className="statement-section section-pad">
-      <div className="container statement-grid"><Reveal><p className="section-index">02 / OUR APPROACH</p><h2>Not just games.<br/><span>Worlds to get lost in.</span></h2></Reveal>
-        <Reveal delay={0.09}><div className="statement-copy"><Orbit size={30} strokeWidth={1.1}/><p>We believe the best games do more than entertain. They spark curiosity, inspire connection, and create stories worth sharing.</p><Link href="/about" className="text-link">Our story <ArrowUpRight size={18}/></Link></div></Reveal>
+    <section className="grg-portfolio" id="our-games" aria-labelledby="grg-portfolio-title">
+      <div className="grg-wrap">
+        <div className="grg-section-bar">
+          <div><span className="grg-caption">OUR PORTFOLIO</span><h2 id="grg-portfolio-title">Games from<br/><em>our world.</em></h2></div>
+          <div className="grg-section-assist"><p>Every title is a different place to go, a different story to experience.</p><Link href="/games" className="grg-text-arrow">Browse all games <ArrowUpRight size={18}/></Link></div>
+        </div>
+        <GameShowcase games={featured.slice(0,6)}/>
       </div>
     </section>
-    <section className="updates-section section-pad">
-      <div className="container">
-        <Reveal className="section-head"><div><p className="section-index">03 / THE LATEST</p><h2>From our world<br/><em>to yours.</em></h2></div><Link href="/news" className="text-link">All updates <ArrowUpRight size={18}/></Link></Reveal>
-        {posts.length ? <div className="updates-list">{posts.map((post,i)=><Link key={post.id} href={'/news/'+post.slug} className="update-row"><span className="update-no">0{i+1}</span><div><span className="update-date">{post.publishedAt ? new Date(post.publishedAt).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}) : 'Studio update'}</span><h3>{post.title}</h3></div><ArrowUpRight/></Link>)}</div> :
-          <div className="updates-empty"><p>Stories are on the way.</p><span>Studio news and development notes will appear here once published.</span></div>}
+    <StudioManifesto mission={mission} vision={vision}/>
+    <section className="grg-studio-story" aria-labelledby="grg-story-title">
+      <div className="grg-story-symbol" aria-hidden="true"><Image src="/branding/grg-mark.webp" width={650} height={650} alt=""/></div>
+      <div className="grg-wrap grg-story-layout">
+        <div><span className="grg-caption">WHO WE ARE</span><h2 id="grg-story-title">The studio<br/>behind the <em>play.</em></h2></div>
+        <div className="grg-story-right">
+          <p>At Gold Rank Games, we see game development as more than building systems or filling a screen. It’s the craft of creating worlds people want to be part of.</p>
+          <p>We bring together imagination, thoughtful design and a long-term commitment to the people who play.</p>
+          <Link href="/about" className="grg-ink-link">More about Gold Rank Games <ArrowUpRight size={18}/></Link>
+        </div>
       </div>
     </section>
-    <section className="cta-section"><div className="container cta-inner"><Reveal><div><span className="eyebrow">STAY IN THE LOOP</span><h2>Be part of<br/><i>what&apos;s next.</i></h2><p>Follow the studio, find our community, or create your Gold Rank Games account.</p></div><div className="cta-actions"><Link className="button button-gold" href="/account/register">Create your account <ArrowUpRight size={18}/></Link><Link className="button button-outline-white" href="/community">Join the community <ArrowRight size={18}/></Link></div></Reveal><div className="cta-watermark">GOLD RANK GAMES</div></div></section>
+    <section className="grg-news-home" aria-labelledby="grg-news-title">
+      <div className="grg-wrap">
+        <div className="grg-section-bar grg-section-bar-light">
+          <div><span className="grg-caption">INSIDE THE STUDIO</span><h2 id="grg-news-title">Latest news<br/><em>& announcements.</em></h2></div>
+          <Link href="/news" className="grg-text-arrow">All stories <ArrowUpRight size={19}/></Link>
+        </div>
+        {news.length ? <div className="grg-news-layout">
+          <Link href={'/news/'+news[0].slug} className="grg-news-cover">
+            {news[0].cover ? <img src={news[0].cover} alt={news[0].title+' cover'}/> : <div className="grg-news-monogram" aria-hidden="true">GRG</div>}
+            <div className="grg-news-cover-info"><span>FEATURE STORY · <NewsDate date={news[0].publishedAt}/></span><h3>{news[0].title}</h3><span className="grg-news-view">Read story <ArrowUpRight size={17}/></span></div>
+          </Link>
+          <div className="grg-news-side" aria-label="Recent news">
+            {news.slice(1,4).map((post,i)=><Link href={'/news/'+post.slug} className="grg-news-item" key={post.id}><span className="grg-news-item-n">{String(i+2).padStart(2,'0')}</span><div><span className="grg-news-item-date"><NewsDate date={post.publishedAt}/></span><h3>{post.title}</h3></div><ArrowUpRight size={20} aria-hidden="true"/></Link>)}
+            <Link href="/news" className="grg-news-footer-link">Visit the newsroom <ArrowRight size={17}/></Link>
+          </div>
+        </div> : <div className="grg-news-holding">
+          <div className="grg-news-symbol" aria-hidden="true">G<span>/</span>R</div>
+          <div><span className="grg-micro">STUDIO NEWSROOM</span><h3>The stories begin here.</h3><p>News, development updates and game announcements will be posted here when they’re ready to share.</p><Link href="/news" className="grg-text-arrow">Visit the newsroom <ArrowUpRight size={18}/></Link></div>
+        </div>}
+      </div>
+    </section>
+    <section className="grg-community-call" aria-labelledby="grg-call-title">
+      <div className="grg-wrap grg-call-grid">
+        <div><span className="grg-caption">BE PART OF THE STORY</span><h2 id="grg-call-title">The next chapter<br/>is ours to <em>make.</em></h2></div>
+        <div><p>Keep up with the studio, discover new worlds and join the Gold Rank Games community.</p><div className="grg-call-links"><Link href="/community" className="grg-action-dark">Find our community <ArrowUpRight size={17}/></Link><Link href="/account/register" className="grg-underlined-action grg-underlined-dark">Gold Rank ID <ExternalLink size={15}/></Link></div></div>
+      </div>
+    </section>
   </main>
 }

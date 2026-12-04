@@ -4,7 +4,7 @@ import config from '@payload-config'
 
 export type GamePreview = {
   title: string; slug: string; summary: string; genre: string
-  status: string; cover?: string; platforms?: string[]; id: string
+  status: string; cover?: string; platforms?: string[]; featured?: boolean; id: string
 }
 export type NewsPreview = {
   title: string; slug: string; excerpt: string; publishedAt?: string; cover?: string; id: string
@@ -22,7 +22,7 @@ export async function listGames(limit = 24): Promise<GamePreview[]> {
   try {
     const data = await (await cms()).find({ collection: 'games', overrideAccess: false, where: { _status: { equals: 'published' } }, sort: '-updatedAt', limit, depth: 1 })
     return data.docs.map(d => ({ id: String(d.id), title: d.title, slug: d.slug, summary: d.summary, genre: d.genre || '',
-      status: d.developmentStatus || 'in-development', cover: mediaUrl(d.cover), platforms: d.platforms || [] }))
+      status: d.developmentStatus || 'in-development', cover: mediaUrl(d.cover), platforms: d.platforms || [], featured: Boolean(d.featured) }))
   } catch (error) { console.error('Published games unavailable:', error); return [] }
 }
 export async function listNews(limit = 18): Promise<NewsPreview[]> {

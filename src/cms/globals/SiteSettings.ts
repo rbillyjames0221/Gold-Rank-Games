@@ -12,6 +12,10 @@ export const SiteSettings: GlobalConfig = {
       { name: 'line3', type: 'text', defaultValue: 'PLAYING.' },
       { name: 'description', type: 'textarea', defaultValue: 'Big ideas. Memorable worlds. Experiences that stay with you long after the screen goes dark.' },
     ] },
+    { name: 'missionVision', type: 'group', label: 'Studio mission & vision', admin: { description: 'These public-facing statements start as proposed copy. Update them to approved studio language.' }, fields: [
+      { name: 'mission', type: 'textarea', required: true, defaultValue: 'To make games with purpose—original experiences built with care, where curiosity is rewarded and every interaction matters.' },
+      { name: 'vision', type: 'textarea', required: true, defaultValue: 'A library of unforgettable worlds that players choose to return to, and stories they carry with them beyond the screen.' },
+    ] },
     { name: 'tagline', type: 'text', defaultValue: 'Worlds worth playing.' },
     { name: 'studioDescription', type: 'textarea', defaultValue: 'Gold Rank Games creates memorable interactive experiences.' },
     { name: 'contactEmail', type: 'email' },

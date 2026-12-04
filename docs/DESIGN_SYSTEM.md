@@ -1,47 +1,47 @@
-# Gold Rank Games — Design System
+# GOLD RANK GAMES — Design System
 
-## Principle
+The company site is a **game publisher editorial surface**, not a SaaS dashboard.
 
-Light editorial storytelling with distinct Gold Rank character. The studio identity leads, game imagery sells the work, whitespace is structural. No dashboard-looking card walls, fabricated metrics, omnipresent neon gradients, or gratuitous motion.
+## Information hierarchy
 
-## Core tokens
+1. Home: cinematic studio identity and *Explore our games* CTA.
+2. Portfolio: wide game art carousel fed by published CMS games.
+3. Mission & vision: two explicit long-form statements editable by studio staff.
+4. Studio: voice and creative approach.
+5. Newsroom: one feature story and compact chronological updates.
+6. Community and Gold Rank ID: optional continuation, never the first focus.
+
+## Visual tokens
 
 | Role | Value |
 | --- | --- |
-| Paper | `#FFFFFF` |
-| Soft surface | `#F7F7F5` |
-| Headline ink | `#181818` |
-| Body ink | `#4F5356` |
-| Gold accent | `#D6A127` |
-| Highlight gold | `#FFCA51` |
-| Dark spotlight | `#111213` |
-| Borders | `#E7E7E4` |
-| Main content max width | 1300px |
+| Headline ink | `#151617` |
+| Black | `#0b0c0e` |
+| Graphite | `#202326` |
+| Warm paper | `#f0eee8` |
+| Off-white | `#f7f7f3` |
+| Gold | `#d8b465` |
+| Fine dark separator | `#c8c8c3` |
 
-## Typography
+## Main component families
 
-Headlines: strong sans with tight tracking, high-contrast scale and occasional editorial italic serif. Body: practical 15–18px web typography, readable line-height. Gold is never used for low-contrast small body copy.
+- `grg-header` with the original Gold Rank Games mark and wordmark.
+- `grg-opening`: dark cinematic opening + optional approved game art.
+- `GameShowcase`: 16:9 editorial game stage with touch scroll snapping and controls, or intentional unpublished-content state.
+- `StudioManifesto`: separate mission/vision sections with no decorative cards.
+- `grg-news-home`: one lead story + recent short articles.
+- `grg-footer`: oversized signature wordmark and concise company links.
 
-## Media
+## Content
 
-- `public/branding/grg-mark.webp`: first supplied image, optimized.
-- `public/branding/grg-wordmark.webp`: second supplied full wordmark, optimized.
-- Originals are preserved in the conversation; uploaded on-black optimized derivatives in repository.
-- Black details inside the logo are intentional: don't erase as transparent.
-- Game imagery is supplied by CMS editors, not generated as fake game launches.
+Use **approved owned game material** from the Payload media library. Do not publish images or titles from private repositories automatically; the original user supplied crest/wordmark may be used for studio identity only.
 
-## Interaction
+Fallback copy for mission/vision is **proposed**, not verified as the company's approved mission. Editors can change both without touching code.
 
-- Motion for React in `Reveal`: one-time 0.65s fade + ~25px reveal.
-- Hover on links/buttons clarifies interactivity, never blocks keyboard focus.
-- Media uses gentle scale only.
-- `prefers-reduced-motion` disables decorative animation.
-- Avoid scroll jank, unbounded parallax, loading transitions that hide content.
+## Accessibility
 
-## Breakpoints
+Semantic sections and headings, keyboard operable navigation and carousel controls, responsive mobile menu, visible focus states, readable body copy, reduced-motion support, content visible during server rendering.
 
-Desktop >960px, small tablet/mobile navigation ≤960px, narrow/mobile content ≤700px. Test 320, 375, 768, 1024, 1440 and 1920px widths, keyboard and 200% zoom.
+## References and implementation reasoning
 
-## Unslop Anything
-
-Design chart under `.unslop-anything/chart.md`; run its web-specific detector and verify every finding in context. This is an external repository skill, not the product framework. Prioritize broken tasks and inaccessible interactions over cosmetic warnings.
+See `docs/REDESIGN_2026-12-05.md` for research and detailed decisions; `.unslop-anything/chart.md` tracks accepted studio brand exceptions.

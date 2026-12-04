@@ -2,15 +2,18 @@ import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { Brand } from './Brand'
 export function SiteFooter() {
-  return <footer className="footer">
-    <div className="container footer-top">
-      <div className="footer-intro"><Brand footer /><p>Made for the moments that stay with you.</p></div>
-      <div className="footer-columns">
-        <div><h3>Explore</h3><Link href="/games">Our games</Link><Link href="/news">Latest news</Link><Link href="/about">The studio</Link><Link href="/careers">Careers</Link></div>
-        <div><h3>Connect</h3><Link href="/community">Community</Link><Link href="/press">Press & media</Link><Link href="/contact">Get in touch</Link><Link href="/account">Your account</Link></div>
-        <div><h3>Information</h3><Link href="/privacy">Privacy policy</Link><Link href="/terms">Terms of use</Link></div>
-      </div>
-    </div>
-    <div className="container footer-bottom"><span>© {new Date().getFullYear()} Gold Rank Games. All rights reserved.</span><Link href="/contact">Let’s talk <ArrowUpRight size={15}/></Link></div>
-  </footer>
+ return <footer className="footer grg-footer">
+   <div className="grg-wrap">
+     <div className="grg-footer-main">
+       <div className="grg-footer-intro"><Brand/><h2>Play changes<br/>everything.</h2><p>Independent thinking. Original worlds. Games made to be remembered.</p></div>
+       <div className="grg-footer-nav">
+         <div><h3>EXPLORE</h3><Link href="/games">Games</Link><Link href="/about">Our Studio</Link><Link href="/news">Newsroom</Link><Link href="/careers">Careers</Link></div>
+         <div><h3>CONNECT</h3><Link href="/community">Community</Link><Link href="/account">Gold Rank ID</Link><Link href="/press">Press & Media</Link><Link href="/contact">Contact</Link></div>
+         <div><h3>LEGAL</h3><Link href="/privacy">Privacy</Link><Link href="/terms">Terms of Use</Link></div>
+       </div>
+     </div>
+     <div className="grg-footer-wordmark" aria-hidden="true">GOLD RANK GAMES<span>®</span></div>
+     <div className="grg-footer-base"><span>© {new Date().getFullYear()} GOLD RANK GAMES. ALL RIGHTS RESERVED.</span><Link href="/contact">LET'S TALK <ArrowUpRight size={15}/></Link></div>
+   </div>
+ </footer>
 }
