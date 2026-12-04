@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   description: 'Gold Rank Games is an independent game studio crafting worlds, moments and experiences worth playing.',
   openGraph: { title: 'Gold Rank Games', description: 'Worlds worth playing.', siteName: 'Gold Rank Games', type: 'website', images: ['/branding/grg-mark.webp'] },
   twitter: { card: 'summary_large_image' },
+  icons: { icon: '/branding/grg-mark.webp', apple: '/branding/grg-mark.webp' },
 }
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return <html lang="en"><body><a className="skip-link" href="#main-content">Skip to content</a><SiteHeader/><div id="main-content">{children}</div><SiteFooter/></body></html>
