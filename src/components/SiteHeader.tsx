@@ -15,7 +15,6 @@ const links = [
 export function SiteHeader() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
-  useEffect(() => { setOpen(false) }, [pathname])
   useEffect(() => {
     const original = document.body.style.overflow
     if (open) document.body.style.overflow = 'hidden'
@@ -34,8 +33,8 @@ export function SiteHeader() {
       </div>
     </div>
     <nav className={'mobile-nav ' + (open ? 'mobile-nav-open' : '')} id="mobile-nav" aria-label="Mobile navigation" aria-hidden={!open}>
-      {links.map(link => <Link tabIndex={open ? 0 : -1} href={link.href} key={link.href}>{link.label} <ArrowUpRight size={18}/></Link>)}
-      <Link tabIndex={open ? 0 : -1} href="/account">Gold Rank account <ArrowUpRight size={18}/></Link>
+      {links.map(link => <Link tabIndex={open ? 0 : -1} href={link.href} key={link.href} onClick={() => setOpen(false)}>{link.label} <ArrowUpRight size={18}/></Link>)}
+      <Link tabIndex={open ? 0 : -1} href="/account" onClick={() => setOpen(false)}>Gold Rank account <ArrowUpRight size={18}/></Link>
     </nav>
   </header>
 }

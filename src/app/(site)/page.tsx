@@ -34,7 +34,7 @@ export default async function HomePage() {
         <Reveal className="section-head"><div><p className="section-index">01 / OUR WORK</p><h2>Made to make<br/><em>an impression.</em></h2></div><Link href="/games" className="text-link">View all games <ArrowUpRight size={18}/></Link></Reveal>
         {games.length ? <div className="games-grid">{games.map((game,i)=><Reveal delay={i*0.08} key={game.id}><GameCard game={game} index={i}/></Reveal>)}</div> :
           <Reveal className="launch-panel"><div className="launch-graphic" aria-hidden="true"><div className="gold-orbit"/><span className="launch-glyph">G<span>R</span>G</span></div>
-            <div className="launch-copy"><span className="eyebrow">THE NEXT CHAPTER</span><h3>Great things are<br/>taking shape.</h3><p>We're building the Gold Rank Games portfolio. Explore our studio and check back for announcements as our projects take form.</p><Link href="/news" className="button button-light">See studio updates <ArrowUpRight size={18}/></Link></div>
+            <div className="launch-copy"><span className="eyebrow">THE NEXT CHAPTER</span><h3>Great things are<br/>taking shape.</h3><p>We&apos;re building the Gold Rank Games portfolio. Explore our studio and check back for announcements as our projects take form.</p><Link href="/news" className="button button-light">See studio updates <ArrowUpRight size={18}/></Link></div>
           </Reveal>}
       </div>
     </section>
@@ -50,6 +50,6 @@ export default async function HomePage() {
           <div className="updates-empty"><p>Stories are on the way.</p><span>Studio news and development notes will appear here once published.</span></div>}
       </div>
     </section>
-    <section className="cta-section"><div className="container cta-inner"><Reveal><div><span className="eyebrow">STAY IN THE LOOP</span><h2>Be part of<br/><i>what's next.</i></h2><p>Follow the studio, find our community, or create your Gold Rank Games account.</p></div><div className="cta-actions"><Link className="button button-gold" href="/account/register">Create your account <ArrowUpRight size={18}/></Link><Link className="button button-outline-white" href="/community">Join the community <ArrowRight size={18}/></Link></div></Reveal><div className="cta-watermark">GOLD RANK GAMES</div></div></section>
+    <section className="cta-section"><div className="container cta-inner"><Reveal><div><span className="eyebrow">STAY IN THE LOOP</span><h2>Be part of<br/><i>what&apos;s next.</i></h2><p>Follow the studio, find our community, or create your Gold Rank Games account.</p></div><div className="cta-actions"><Link className="button button-gold" href="/account/register">Create your account <ArrowUpRight size={18}/></Link><Link className="button button-outline-white" href="/community">Join the community <ArrowRight size={18}/></Link></div></Reveal><div className="cta-watermark">GOLD RANK GAMES</div></div></section>
   </main>
 }

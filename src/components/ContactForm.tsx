@@ -22,7 +22,7 @@ export function ContactForm(){
   <label>Subject <input name="subject" type="text" placeholder="What's on your mind?" required minLength={3} maxLength={150}/></label>
   <label>Your message <textarea name="message" placeholder="Tell us a little about your inquiry..." rows={6} minLength={20} maxLength={5000} required/></label>
   <div className="honey-field" aria-hidden="true"><label>Leave this empty<input name="website" tabIndex={-1} autoComplete="off"/></label></div>
-  <p className="form-helper">We'll use your details only to respond to your inquiry. See our <a href="/privacy">privacy policy</a>.</p>
+  <p className="form-helper">We&apos;ll use your details only to respond to your inquiry. See our <a href="/privacy">privacy policy</a>.</p>
   {state==='error'&&<p role="alert" className="form-error">{message}</p>}
   <button className="button button-dark" type="submit" disabled={state==='busy'}>{state==='busy'?'Sending...':'Send inquiry'}<ArrowUpRight size={18}/></button>
  </form>

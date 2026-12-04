@@ -16,7 +16,7 @@ export default function ForgotPasswordPage(){
   finally{setBusy(false)}
  }
  return <AccountShell><h1>Reset password.</h1><p className="auth-intro">Enter the email address associated with your Gold Rank Games account.</p>
-  {sent?<div className="auth-note">If an account exists for that email address, we've sent instructions to reset your password.</div>:
+  {sent?<div className="auth-note">If an account exists for that email address, we&apos;ve sent instructions to reset your password.</div>:
   <form className="styled-form" onSubmit={submit}><label>Email address<input required name="email" type="email" autoComplete="email" placeholder="you@example.com"/></label>{error&&<p role="alert" className="form-error">{error}</p>}<button disabled={busy} type="submit" className="button button-dark">{busy?'Sending...':'Send reset instructions'}<ArrowUpRight size={17}/></button></form>}
   <div className="auth-aux"><Link href="/account/login">Back to sign in</Link></div>
  </AccountShell>
