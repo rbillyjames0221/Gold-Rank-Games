@@ -38,7 +38,7 @@ export default buildConfig({
   plugins: process.env.BLOB_READ_WRITE_TOKEN ? [
     vercelBlobStorage({ collections: { media: true }, token: process.env.BLOB_READ_WRITE_TOKEN, clientUploads: true }),
   ] : [],
-  cors: [process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'],
-  csrf: [process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'],
+  cors: [siteOrigin],
+  csrf: [siteOrigin],
   typescript: { outputFile: './src/payload-types.ts' },
 })

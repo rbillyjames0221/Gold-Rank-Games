@@ -18,7 +18,8 @@ export const Members: CollectionConfig = {
       expiration: 60 * 60 * 1000,
       minRequestInterval: 60 * 1000,
       generateEmailSubject: () => 'Reset your Gold Rank Games password',
-      generateEmailHTML: ({ token }) => {
+      generateEmailHTML: (args) => {
+        const token = args?.token || ''
         const origin = process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_URL ? 'https://' + process.env.VERCEL_URL : 'http://localhost:3000')
         const url = new URL('/account/reset-password', origin)
         url.searchParams.set('token', token)
